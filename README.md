@@ -68,3 +68,13 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+# Laboratorio 12 - AJAX y Servicios Web
+
+## Descripción
+Aplicación React que consume APIs de Star Wars con búsqueda en tiempo real y filtros avanzados.
+
+## Instalación
+```bash
+npm install
+npm start

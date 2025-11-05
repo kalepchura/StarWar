@@ -1,0 +1,68 @@
+/* Tema Star Wars elegante */
+.star-wars-bg {
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  min-height: 100vh;
+}
+
+/* Tarjetas con efecto hover elegante */
+.character-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.character-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* Resaltado de búsqueda */
+.search-highlight {
+  background-color: #fff3cd;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-weight: bold;
+  color: #856404;
+}
+
+/* Animaciones suaves */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Mejoras responsive */
+@media (max-width: 768px) {
+  .character-card {
+    margin-bottom: 1rem;
+  }
+  
+  .search-container {
+    padding: 1rem !important;
+  }
+}
+
+/* Badges personalizados */
+.badge-gender-male {
+  background: linear-gradient(45deg, #007bff, #0056b3);
+}
+
+.badge-gender-female {
+  background: linear-gradient(45deg, #dc3545, #c82333);
+}
+
+.badge-gender-other {
+  background: linear-gradient(45deg, #6c757d, #495057);
+}
