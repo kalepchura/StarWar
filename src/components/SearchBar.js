@@ -10,13 +10,12 @@ const SearchBar = ({
   onClearFilters,
   loading = false
 }) => {
-  const hasActiveFilters = filters.gender || filters.minMass || filters.minHeight;
+  const hasActiveFilters = filters.gender || filters.minMass;
 
   return (
-    <div className="search-container bg-light p-4 rounded shadow-sm mb-4">
+    <div className="bg-light p-4 rounded shadow-sm mb-4">
       <Row className="align-items-end g-3">
-        {/* Búsqueda en tiempo real */}
-        <Col xl={5} lg={12}>
+        <Col xl={6} lg={12}>
           <Form.Group>
             <Form.Label className="fw-bold text-dark mb-2">
               🔍 Búsqueda en Tiempo Real
@@ -24,7 +23,7 @@ const SearchBar = ({
             <InputGroup>
               <Form.Control
                 type="text"
-                placeholder="Escribe para buscar personajes por nombre..."
+                placeholder="Escribe para buscar personajes..."
                 value={searchTerm}
                 onChange={(e) => onSearchChange(e.target.value)}
                 className="border-primary"
@@ -41,13 +40,12 @@ const SearchBar = ({
               )}
             </InputGroup>
             <Form.Text className="text-muted">
-              La búsqueda se activa automáticamente mientras escribes
+              La búsqueda se activa automáticamente al escribir
             </Form.Text>
           </Form.Group>
         </Col>
 
-        {/* Filtro por género */}
-        <Col xl={2} lg={4} md={6}>
+        <Col xl={3} lg={6} md={6}>
           <Form.Group>
             <Form.Label className="fw-bold text-dark mb-2">⚤ Género</Form.Label>
             <Form.Select
@@ -64,8 +62,7 @@ const SearchBar = ({
           </Form.Group>
         </Col>
 
-        {/* Filtro por peso mínimo */}
-        <Col xl={2} lg={4} md={6}>
+        <Col xl={2} lg={6} md={6}>
           <Form.Group>
             <Form.Label className="fw-bold text-dark mb-2">⚖️ Peso Mín. (kg)</Form.Label>
             <Form.Control
@@ -79,22 +76,6 @@ const SearchBar = ({
           </Form.Group>
         </Col>
 
-        {/* Filtro por altura mínima */}
-        <Col xl={2} lg={4} md={6}>
-          <Form.Group>
-            <Form.Label className="fw-bold text-dark mb-2">📏 Altura Mín. (cm)</Form.Label>
-            <Form.Control
-              type="number"
-              placeholder="Ej: 150"
-              value={filters.minHeight}
-              onChange={(e) => onFilterChange('minHeight', e.target.value)}
-              disabled={loading}
-              min="0"
-            />
-          </Form.Group>
-        </Col>
-
-        {/* Botones de acción */}
         <Col xl={1} lg={12} className="text-center">
           <div className="d-grid gap-2">
             <Button 
@@ -102,7 +83,7 @@ const SearchBar = ({
               onClick={onClearFilters}
               disabled={loading || !hasActiveFilters}
               size="sm"
-              title="Limpiar todos los filtros"
+              title="Limpiar filtros"
             >
               🗑️
             </Button>
@@ -110,7 +91,6 @@ const SearchBar = ({
         </Col>
       </Row>
 
-      {/* Indicador de filtros activos */}
       {hasActiveFilters && (
         <Row className="mt-3">
           <Col>
@@ -123,11 +103,6 @@ const SearchBar = ({
               {filters.minMass && (
                 <span className="badge bg-warning text-dark">
                   Peso ≥ {filters.minMass}kg
-                </span>
-              )}
-              {filters.minHeight && (
-                <span className="badge bg-info">
-                  Altura ≥ {filters.minHeight}cm
                 </span>
               )}
             </div>

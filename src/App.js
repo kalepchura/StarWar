@@ -1,4 +1,5 @@
 import React from 'react';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import StarWarsSearch from './components/StarWarsSearch';
 import './App.css';
 
